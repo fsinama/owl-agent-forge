@@ -1,0 +1,56 @@
+{
+  "name": "owl-agent-forge",
+  "version": "0.1.0",
+  "description": "Meta-agent that turns a task description into a validated AGENT.md and tool allow-list using owl-skill-hub and owl-skill-lint.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-agent-forge.git"
+  },
+  "keywords": [
+    "agents",
+    "skills",
+    "mcp",
+    "llm",
+    "generator",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "owl-agent-forge": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "owl-skill-hub": "github:fsinama/owl-skill-hub",
+    "owl-skill-lint": "github:fsinama/owl-skill-lint"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}

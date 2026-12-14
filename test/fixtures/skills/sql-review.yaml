@@ -1,0 +1,8 @@
+name: sql-review
+description: Review SQL migrations for locking and data loss risks. Use before merging a migration.
+tags: [sql, database, security]
+triggers:
+  - review a database migration
+instructions: |
+  Flag ALTER TABLE statements that rewrite large tables, DROP COLUMN without a backup,
+  and missing indexes on new foreign keys.
